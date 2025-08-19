@@ -45,17 +45,17 @@ def NewtonDescent(f, x0: np.array, eps=1.0e-3, verbose=0):
     countIter = 0 # counter for number of loop iterations
     x = x0 # initialize with starting value
 
-    # INCOMPLETE CODE STARTS, DO NOT FORGET TO WRITE A COMMENT FOR EACH LINE YOU WRITE
     while np.linalg.norm(f.gradient(x))>eps:#iterate until termination check is  satisfied
+        countIter = countIter + 1# increment iteration counter by 1
         Bk=f.hessian(x)#comppute Bk as hessian matrix
         dk=PCG.PrecCGSolver(Bk,-f.gradient(x),delta=eps)#solve for descend direction
         tk=1#stepsize tk choose to be 1
         x=x+tk*dk#update solution
-        Bk=f.hessian(x)#update Bk
-        countIter = countIter + 1# increment iteration counter by 1
+        
+        
 
     
-    # INCOMPLETE CODE ENDS
+    
 
     if verbose: # print information
         gradx = f.gradient(x) # get gradient at solution

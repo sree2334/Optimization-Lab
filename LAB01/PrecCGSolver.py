@@ -52,7 +52,6 @@ def PrecCGSolver(A: np.array, b: np.array, delta=1.0e-6, verbose=0):
     x = LLT.LLTSolver(L, b) # store solution of L x = b
     r = A @ x - b # residual of solving the linear system
 
-    # INCOMPLETE CODE STARTS, DO NOT FORGET TO WRITE A COMMENT FOR EACH LINE YOU WRITE
     dj = -LLT.LLTSolver(L,r) #initialize search direction
     while np.linalg.norm(r)>delta:#iterate till norm of residual below tolerance
         countIter = countIter + 1 #increment iteration counter by 1
@@ -67,7 +66,7 @@ def PrecCGSolver(A: np.array, b: np.array, delta=1.0e-6, verbose=0):
         
 
     
-    # INCOMPLETE CODE ENDS
+ 
 
     if verbose: # print information
         print('precCGSolver terminated after ', countIter, ' steps with norm of residual being ', np.linalg.norm(r)) # print termination
